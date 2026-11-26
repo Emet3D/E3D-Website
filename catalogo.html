@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Seguridad: el sitio solo carga recursos propios; no hay scripts inline. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Catálogo — emet3d</title>
+  <meta name="description" content="Catálogo de emet3d: macetas, clickers, llaveros, figuras, decoración navideña y recipientes impresos en 3D a pedido. Precios a consultar.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/marca/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <!-- Catálogo de emet3d. Lo genero con _src/scripts/build_pages.py;
+       si toco una pieza a mano, después actualizo el contador. -->
+  <a class="salto-contenido" href="#catalogo">Saltar al contenido</a>
+
+  <div class="grano" aria-hidden="true"></div>
+  <div class="vineta" aria-hidden="true"></div>
+  <div class="luz-cursor" aria-hidden="true"></div>
+  <div class="progreso" aria-hidden="true"><span class="progreso__barra"></span></div>
+
+  <!-- Navegación principal -->
+  <header class="nav">
+    <a class="marca" href="index.html" aria-label="emet3d — inicio">
+      <img class="marca__logo" src="assets/img/marca/logo-e3d-compacto.svg" alt="E3D" width="400" height="400">
+    </a>
+    <nav class="nav__links" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" aria-current="page">Catálogo</a>
+      <a href="index.html#taller">El taller</a>
+      <a class="nav__cta" href="index.html#contacto">Hablemos</a>
+    </nav>
+    <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu-movil" id="menu-movil">
+    <a href="index.html"><span>01</span>Inicio</a>
+    <a href="catalogo.html"><span>02</span>Catálogo</a>
+    <a href="index.html#taller"><span>03</span>El taller</a>
+    <a href="index.html#organico"><span>04</span>Diseño</a>
+    <a href="index.html#contacto"><span>05</span>Hablemos</a>
+    <p class="menu-movil__pie">Diseño e impresión 3D · Uruguay</p>
+  </div>
+
+  <!-- Flecha flotante: avanza a la próxima sección del catálogo -->
+  <button class="flecha-scroll" type="button" aria-label="Ir a la siguiente sección">
+    <span class="flecha-scroll__aro" aria-hidden="true"></span>
+    <span class="flecha-scroll__badge" data-flecha-badge>01 / 07</span>
+    <svg class="flecha-scroll__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+  </button>
+
+  <main id="catalogo">
+    <!-- Cabecera del catálogo -->
+    <section class="cabecera-pagina">
+      <div class="wrap cabecera-pagina__interior">
+        <p class="eyebrow">Catálogo · Piezas a pedido</p>
+        <div class="cabecera-pagina__fila">
+          <h1 class="display">Piezas impresas,<br><em>una por una</em>.</h1>
+          <p class="parrafo">
+            Todo lo que ves se imprime cuando lo pedís. Elegí una pieza, tocá para ver el
+            detalle y escribinos: ajustamos color, tamaño y terminación.
+          </p>
+        </div>
+        <p class="catalogo-nota">
+          Mostramos las piezas que hacemos. Los precios se cotizan según el modelo, el color
+          y la cantidad: escribinos y te pasamos una propuesta.
+        </p>
+
+        <!-- Buscador, filtros por tipo/tema y contador -->
+        <div class="catalogo-barra">
+          <div class="buscador">
+            <label class="visualmente-oculto" for="buscar">Buscar una pieza</label>
+            <input id="buscar" type="search" placeholder="Buscar una pieza..." autocomplete="off" spellcheck="false">
+          </div>
+          <p class="cuenta" aria-live="polite"><b data-cuenta>74</b> <span data-cuenta-label>piezas en el catálogo</span></p>
+          <div class="filtros">
+            <div class="filtros__fila">
+              <span class="filtros__rotulo">Tipo</span>
+              <div class="filtros__grupo" role="group" aria-label="Filtrar por tipo">
+                <button class="filtro" type="button" data-filtro-tipo="todos" aria-pressed="true">Todos<sup>74</sup></button> <button class="filtro" type="button" data-filtro-tipo="macetas" aria-pressed="false">Macetas<sup>14</sup></button> <button class="filtro" type="button" data-filtro-tipo="clickers" aria-pressed="false">Clickers<sup>16</sup></button> <button class="filtro" type="button" data-filtro-tipo="llaveros" aria-pressed="false">Llaveros<sup>25</sup></button> <button class="filtro" type="button" data-filtro-tipo="figuras" aria-pressed="false">Figuras<sup>5</sup></button> <button class="filtro" type="button" data-filtro-tipo="decoracion" aria-pressed="false">Decoración<sup>9</sup></button> <button class="filtro" type="button" data-filtro-tipo="recipientes" aria-pressed="false">Recipientes<sup>5</sup></button>
+              </div>
+            </div>
+            <div class="filtros__fila">
+              <span class="filtros__rotulo">Tema</span>
+              <div class="filtros__grupo" role="group" aria-label="Filtrar por tema">
+                <button class="filtro" type="button" data-filtro-tema="todos" aria-pressed="true">Todos<sup>74</sup></button> <button class="filtro" type="button" data-filtro-tema="navidad" aria-pressed="false">Navidad<sup>14</sup></button> <button class="filtro" type="button" data-filtro-tema="pokemon" aria-pressed="false">Pokémon<sup>8</sup></button> <button class="filtro" type="button" data-filtro-tema="minecraft" aria-pressed="false">Minecraft<sup>8</sup></button> <button class="filtro" type="button" data-filtro-tema="marvel" aria-pressed="false">Marvel<sup>6</sup></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secciones del catálogo -->
+    <div class="wrap catalogo-lista" id="catalogo-lista">
+      <!-- Sección Macetas -->
+      <section class="catalogo-seccion" data-reveal data-seccion="Macetas" data-tipo="macetas" id="seccion-macetas">
+        <header class="catalogo-seccion__cabecera">
+          <h2 class="catalogo-seccion__titulo">Macetas <sup data-seccion-cuenta>14</sup></h2>
+          <p class="catalogo-seccion__desc">Macetas y materos con drenaje, para suculentas y plantas chicas.</p>
+        </header>
+        <div class="rejilla rejilla--catalogo">
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta café con plato"
+            data-img="assets/img/catalogo/mac-004.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta café con plato">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-004.png" alt="Maceta café con plato — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta café con plato</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta corazón"
+            data-img="assets/img/catalogo/mac-002.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta corazón">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-002.png" alt="Maceta corazón — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta corazón</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta entrenando"
+            data-img="assets/img/catalogo/mac-003.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta entrenando">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-003.png" alt="Maceta entrenando — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta entrenando</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta gato abrazado"
+            data-img="assets/img/catalogo/mac-001.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta gato abrazado">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-001.png" alt="Maceta gato abrazado — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta gato abrazado</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta gato bostezando"
+            data-img="assets/img/catalogo/mac-005.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta gato bostezando">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-005.png" alt="Maceta gato bostezando — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta gato bostezando</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta gato con lana"
+            data-img="assets/img/catalogo/mac-006.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta gato con lana">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-006.png" alt="Maceta gato con lana — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta gato con lana</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta gato de espalda"
+            data-img="assets/img/catalogo/mac-007.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta gato de espalda">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-007.png" alt="Maceta gato de espalda — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta gato de espalda</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta gato durmiendo"
+            data-img="assets/img/catalogo/mac-008.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta gato durmiendo">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-008.png" alt="Maceta gato durmiendo — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta gato durmiendo</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta leyendo con café"
+            data-img="assets/img/catalogo/mac-009.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta leyendo con café">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-009.png" alt="Maceta leyendo con café — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta leyendo con café</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta torsión"
+            data-img="assets/img/catalogo/mac-013.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta torsión">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-013.png" alt="Maceta torsión — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta torsión</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Maceta zigurat"
+            data-img="assets/img/catalogo/mac-014.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Maceta zigurat">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-014.png" alt="Maceta zigurat — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Maceta zigurat</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Macetas acanaladas"
+            data-img="assets/img/catalogo/mac-010.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Macetas acanaladas">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-010.png" alt="Macetas acanaladas — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Macetas acanaladas</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Macetas bolsa de papel"
+            data-img="assets/img/catalogo/mac-011.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Macetas bolsa de papel">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-011.png" alt="Macetas bolsa de papel — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Macetas bolsa de papel</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="macetas" data-tema=""
+            data-tema-label="" data-nombre="Macetas surtidas con bandeja"
+            data-img="assets/img/catalogo/mac-012.png"
+            data-desc="Maceta impresa en 3D, con drenaje y terminación cuidada. Ideal para suculentas y plantas chicas."
+            data-cat="Macetas"
+            aria-label="Ver Macetas surtidas con bandeja">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/mac-012.png" alt="Macetas surtidas con bandeja — Macetas · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Macetas surtidas con bandeja</span><span class="pieza__cat">Macetas</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </section>
+      <!-- Sección Clickers -->
+      <section class="catalogo-seccion" data-reveal data-seccion="Clickers" data-tipo="clickers" id="seccion-clickers">
+        <header class="catalogo-seccion__cabecera">
+          <h2 class="catalogo-seccion__titulo">Clickers <sup data-seccion-cuenta>16</sup></h2>
+          <p class="catalogo-seccion__desc">Piezas articuladas que hacen click: se accionan con el dedo y vuelven solas.</p>
+        </header>
+        <div class="rejilla rejilla--catalogo">
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Bebé Brontosaurio"
+            data-img="assets/img/catalogo/clk-001.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Bebé Brontosaurio">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-001.png" alt="Clicker Bebé Brontosaurio — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Bebé Brontosaurio</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Bebé Conejo"
+            data-img="assets/img/catalogo/clk-002.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Bebé Conejo">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-002.png" alt="Clicker Bebé Conejo — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Bebé Conejo</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Bebé Parasaurio"
+            data-img="assets/img/catalogo/clk-003.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Bebé Parasaurio">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-003.png" alt="Clicker Bebé Parasaurio — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Bebé Parasaurio</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Bebé Tricerátops"
+            data-img="assets/img/catalogo/clk-004.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Bebé Tricerátops">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-004.png" alt="Clicker Bebé Tricerátops — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Bebé Tricerátops</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Chocolate"
+            data-img="assets/img/catalogo/clk-008.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Chocolate">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-008.png" alt="Clicker Chocolate — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Chocolate</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Ferrero"
+            data-img="assets/img/catalogo/clk-009.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Ferrero">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-009.png" alt="Clicker Ferrero — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Ferrero</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Hamburguesa"
+            data-img="assets/img/catalogo/clk-010.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Hamburguesa">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-010.png" alt="Clicker Hamburguesa — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Hamburguesa</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Labial"
+            data-img="assets/img/catalogo/clk-011.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Labial">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-011.png" alt="Clicker Labial — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Labial</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Lemon Pie"
+            data-img="assets/img/catalogo/clk-012.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Lemon Pie">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-012.png" alt="Clicker Lemon Pie — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Lemon Pie</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Clicker Masterball"
+            data-img="assets/img/catalogo/clk-018.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers · Pokémon"
+            aria-label="Ver Clicker Masterball">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-018.png" alt="Clicker Masterball — Clickers · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Masterball</span><span class="pieza__cat">Clickers · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Oreo"
+            data-img="assets/img/catalogo/clk-013.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Oreo">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-013.png" alt="Clicker Oreo — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Oreo</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Papas Fritas"
+            data-img="assets/img/catalogo/clk-014.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Papas Fritas">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-014.png" alt="Clicker Papas Fritas — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Papas Fritas</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Clicker Pokéball"
+            data-img="assets/img/catalogo/clk-017.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers · Pokémon"
+            aria-label="Ver Clicker Pokéball">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-017.png" alt="Clicker Pokéball — Clickers · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Pokéball</span><span class="pieza__cat">Clickers · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker Tarta"
+            data-img="assets/img/catalogo/clk-015.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker Tarta">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-015.png" alt="Clicker Tarta — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Tarta</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema=""
+            data-tema-label="" data-nombre="Clicker TNT"
+            data-img="assets/img/catalogo/clk-016.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers"
+            aria-label="Ver Clicker TNT">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-016.png" alt="Clicker TNT — Clickers · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker TNT</span><span class="pieza__cat">Clickers</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="clickers" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Clicker Ultraball"
+            data-img="assets/img/catalogo/clk-020.png"
+            data-desc="Clicker articulado impreso en 3D: se acciona con el dedo y vuelve solo. Ideal para regalar o coleccionar."
+            data-cat="Clickers · Pokémon"
+            aria-label="Ver Clicker Ultraball">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/clk-020.png" alt="Clicker Ultraball — Clickers · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Clicker Ultraball</span><span class="pieza__cat">Clickers · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </section>
+      <!-- Sección Llaveros -->
+      <section class="catalogo-seccion" data-reveal data-seccion="Llaveros" data-tipo="llaveros" id="seccion-llaveros">
+        <header class="catalogo-seccion__cabecera">
+          <h2 class="catalogo-seccion__titulo">Llaveros <sup data-seccion-cuenta>25</sup></h2>
+          <p class="catalogo-seccion__desc">Llaveros livianos y resistentes, incluidos los modelos navideños.</p>
+        </header>
+        <div class="rejilla rejilla--catalogo">
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Bastón de caramelo"
+            data-img="assets/img/catalogo/lln-001.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Navidad"
+            aria-label="Ver Bastón de caramelo">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lln-001.png" alt="Bastón de caramelo — Llaveros · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Bastón de caramelo</span><span class="pieza__cat">Llaveros · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Bota navideña"
+            data-img="assets/img/catalogo/lln-002.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Navidad"
+            aria-label="Ver Bota navideña">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lln-002.png" alt="Bota navideña — Llaveros · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Bota navideña</span><span class="pieza__cat">Llaveros · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Gorro navideño"
+            data-img="assets/img/catalogo/lln-003.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Navidad"
+            aria-label="Ver Gorro navideño">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lln-003.png" alt="Gorro navideño — Llaveros · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Gorro navideño</span><span class="pieza__cat">Llaveros · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Hombre de jengibre"
+            data-img="assets/img/catalogo/lln-004.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Navidad"
+            aria-label="Ver Hombre de jengibre">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lln-004.png" alt="Hombre de jengibre — Llaveros · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Hombre de jengibre</span><span class="pieza__cat">Llaveros · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Llavero ajolote minecraft"
+            data-img="assets/img/catalogo/lla-002.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Minecraft"
+            aria-label="Ver Llavero ajolote minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-002.png" alt="Llavero ajolote minecraft — Llaveros · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero ajolote minecraft</span><span class="pieza__cat">Llaveros · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="marvel"
+            data-tema-label="Marvel" data-nombre="Llavero Capitán América Marvel"
+            data-img="assets/img/catalogo/lla-003.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Marvel"
+            aria-label="Ver Llavero Capitán América Marvel">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-003.png" alt="Llavero Capitán América Marvel — Llaveros · Marvel · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero Capitán América Marvel</span><span class="pieza__cat">Llaveros · Marvel</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema=""
+            data-tema-label="" data-nombre="Llavero chimuelo"
+            data-img="assets/img/catalogo/lla-004.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros"
+            aria-label="Ver Llavero chimuelo">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-004.png" alt="Llavero chimuelo — Llaveros · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero chimuelo</span><span class="pieza__cat">Llaveros</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Llavero corazón Minecraft"
+            data-img="assets/img/catalogo/lla-005.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Minecraft"
+            aria-label="Ver Llavero corazón Minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-005.png" alt="Llavero corazón Minecraft — Llaveros · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero corazón Minecraft</span><span class="pieza__cat">Llaveros · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema=""
+            data-tema-label="" data-nombre="Llavero dragón"
+            data-img="assets/img/catalogo/lla-006.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros"
+            aria-label="Ver Llavero dragón">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-006.png" alt="Llavero dragón — Llaveros · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero dragón</span><span class="pieza__cat">Llaveros</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema=""
+            data-tema-label="" data-nombre="Llavero dragón esqueleto"
+            data-img="assets/img/catalogo/lla-007.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros"
+            aria-label="Ver Llavero dragón esqueleto">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-007.png" alt="Llavero dragón esqueleto — Llaveros · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero dragón esqueleto</span><span class="pieza__cat">Llaveros</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Llavero dragón Minecraft"
+            data-img="assets/img/catalogo/lla-008.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Minecraft"
+            aria-label="Ver Llavero dragón Minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-008.png" alt="Llavero dragón Minecraft — Llaveros · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero dragón Minecraft</span><span class="pieza__cat">Llaveros · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Llavero esqueleto minecraft"
+            data-img="assets/img/catalogo/lla-009.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Minecraft"
+            aria-label="Ver Llavero esqueleto minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-009.png" alt="Llavero esqueleto minecraft — Llaveros · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero esqueleto minecraft</span><span class="pieza__cat">Llaveros · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema=""
+            data-tema-label="" data-nombre="Llavero furia luminosa"
+            data-img="assets/img/catalogo/lla-010.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros"
+            aria-label="Ver Llavero furia luminosa">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-010.png" alt="Llavero furia luminosa — Llaveros · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero furia luminosa</span><span class="pieza__cat">Llaveros</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Llavero herramientas Minecraft"
+            data-img="assets/img/catalogo/lla-011.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Minecraft"
+            aria-label="Ver Llavero herramientas Minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-011.png" alt="Llavero herramientas Minecraft — Llaveros · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero herramientas Minecraft</span><span class="pieza__cat">Llaveros · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="marvel"
+            data-tema-label="Marvel" data-nombre="Llavero hulk marvel"
+            data-img="assets/img/catalogo/lla-012.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Marvel"
+            aria-label="Ver Llavero hulk marvel">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-012.png" alt="Llavero hulk marvel — Llaveros · Marvel · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero hulk marvel</span><span class="pieza__cat">Llaveros · Marvel</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="marvel"
+            data-tema-label="Marvel" data-nombre="Llavero Iron Man Marvel"
+            data-img="assets/img/catalogo/lla-013.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Marvel"
+            aria-label="Ver Llavero Iron Man Marvel">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-013.png" alt="Llavero Iron Man Marvel — Llaveros · Marvel · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero Iron Man Marvel</span><span class="pieza__cat">Llaveros · Marvel</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="marvel"
+            data-tema-label="Marvel" data-nombre="Llavero logo Marvel"
+            data-img="assets/img/catalogo/lla-014.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Marvel"
+            aria-label="Ver Llavero logo Marvel">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-014.png" alt="Llavero logo Marvel — Llaveros · Marvel · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero logo Marvel</span><span class="pieza__cat">Llaveros · Marvel</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="marvel"
+            data-tema-label="Marvel" data-nombre="Llavero martillo Marvel"
+            data-img="assets/img/catalogo/lla-015.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Marvel"
+            aria-label="Ver Llavero martillo Marvel">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-015.png" alt="Llavero martillo Marvel — Llaveros · Marvel · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero martillo Marvel</span><span class="pieza__cat">Llaveros · Marvel</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema=""
+            data-tema-label="" data-nombre="Llavero pareja corazón"
+            data-img="assets/img/catalogo/lla-016.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros"
+            aria-label="Ver Llavero pareja corazón">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-016.png" alt="Llavero pareja corazón — Llaveros · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero pareja corazón</span><span class="pieza__cat">Llaveros</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema=""
+            data-tema-label="" data-nombre="Llavero pareja Wally y Eva"
+            data-img="assets/img/catalogo/lla-017.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros"
+            aria-label="Ver Llavero pareja Wally y Eva">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-017.png" alt="Llavero pareja Wally y Eva — Llaveros · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero pareja Wally y Eva</span><span class="pieza__cat">Llaveros</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="marvel"
+            data-tema-label="Marvel" data-nombre="Llavero Spider-Man Marvel"
+            data-img="assets/img/catalogo/lla-018.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Marvel"
+            aria-label="Ver Llavero Spider-Man Marvel">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-018.png" alt="Llavero Spider-Man Marvel — Llaveros · Marvel · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero Spider-Man Marvel</span><span class="pieza__cat">Llaveros · Marvel</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Llavero TNT minecraft"
+            data-img="assets/img/catalogo/lla-001.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Minecraft"
+            aria-label="Ver Llavero TNT minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-001.png" alt="Llavero TNT minecraft — Llaveros · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero TNT minecraft</span><span class="pieza__cat">Llaveros · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Llavero tótem Minecraft"
+            data-img="assets/img/catalogo/lla-019.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Minecraft"
+            aria-label="Ver Llavero tótem Minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-019.png" alt="Llavero tótem Minecraft — Llaveros · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Llavero tótem Minecraft</span><span class="pieza__cat">Llaveros · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Regalo"
+            data-img="assets/img/catalogo/lln-005.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros · Navidad"
+            aria-label="Ver Regalo">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lln-005.png" alt="Regalo — Llaveros · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Regalo</span><span class="pieza__cat">Llaveros · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="llaveros" data-tema=""
+            data-tema-label="" data-nombre="Ícono Chimuelo / Furia Luminosa"
+            data-img="assets/img/catalogo/lla-020.png"
+            data-desc="Llavero impreso en 3D, liviano y resistente, con detalles a todo color."
+            data-cat="Llaveros"
+            aria-label="Ver Ícono Chimuelo / Furia Luminosa">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/lla-020.png" alt="Ícono Chimuelo / Furia Luminosa — Llaveros · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Ícono Chimuelo / Furia Luminosa</span><span class="pieza__cat">Llaveros</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </section>
+      <!-- Sección Figuras -->
+      <section class="catalogo-seccion" data-reveal data-seccion="Figuras" data-tipo="figuras" id="seccion-figuras">
+        <header class="catalogo-seccion__cabecera">
+          <h2 class="catalogo-seccion__titulo">Figuras <sup data-seccion-cuenta>5</sup></h2>
+          <p class="catalogo-seccion__desc">Figuras coleccionables de 15 cm, impresas por partes y terminadas a mano.</p>
+        </header>
+        <div class="rejilla rejilla--catalogo">
+          <button class="pieza" type="button" data-tipo="figuras" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Bulbasaur 15 cm"
+            data-img="assets/img/catalogo/pkm-002.png"
+            data-desc="Figura coleccionable de 15 cm, impresa en 3D y terminada a mano."
+            data-cat="Figuras · Pokémon"
+            aria-label="Ver Bulbasaur 15 cm">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/pkm-002.png" alt="Bulbasaur 15 cm — Figuras · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Bulbasaur 15 cm</span><span class="pieza__cat">Figuras · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="figuras" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Charmander 15 cm"
+            data-img="assets/img/catalogo/pkm-003.png"
+            data-desc="Figura coleccionable de 15 cm, impresa en 3D y terminada a mano."
+            data-cat="Figuras · Pokémon"
+            aria-label="Ver Charmander 15 cm">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/pkm-003.png" alt="Charmander 15 cm — Figuras · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Charmander 15 cm</span><span class="pieza__cat">Figuras · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="figuras" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Gengar 15 cm"
+            data-img="assets/img/catalogo/pkm-005.png"
+            data-desc="Figura coleccionable de 15 cm, impresa en 3D y terminada a mano."
+            data-cat="Figuras · Pokémon"
+            aria-label="Ver Gengar 15 cm">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/pkm-005.png" alt="Gengar 15 cm — Figuras · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Gengar 15 cm</span><span class="pieza__cat">Figuras · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="figuras" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Pikachu 15 cm"
+            data-img="assets/img/catalogo/pkm-001.png"
+            data-desc="Figura coleccionable de 15 cm, impresa en 3D y terminada a mano."
+            data-cat="Figuras · Pokémon"
+            aria-label="Ver Pikachu 15 cm">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/pkm-001.png" alt="Pikachu 15 cm — Figuras · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Pikachu 15 cm</span><span class="pieza__cat">Figuras · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="figuras" data-tema="pokemon"
+            data-tema-label="Pokémon" data-nombre="Squirtle 15 cm"
+            data-img="assets/img/catalogo/pkm-004.png"
+            data-desc="Figura coleccionable de 15 cm, impresa en 3D y terminada a mano."
+            data-cat="Figuras · Pokémon"
+            aria-label="Ver Squirtle 15 cm">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/pkm-004.png" alt="Squirtle 15 cm — Figuras · Pokémon · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Squirtle 15 cm</span><span class="pieza__cat">Figuras · Pokémon</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </section>
+      <!-- Sección Decoración -->
+      <section class="catalogo-seccion" data-reveal data-seccion="Decoración" data-tipo="decoracion" id="seccion-decoracion">
+        <header class="catalogo-seccion__cabecera">
+          <h2 class="catalogo-seccion__titulo">Decoración <sup data-seccion-cuenta>9</sup></h2>
+          <p class="catalogo-seccion__desc">Piezas de Navidad para la mesa, el árbol y el regalo.</p>
+        </header>
+        <div class="rejilla rejilla--catalogo">
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Bandeja de Navidad"
+            data-img="assets/img/catalogo/bdy-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Bandeja de Navidad">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/bdy-001.png" alt="Bandeja de Navidad — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Bandeja de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Gato de Navidad"
+            data-img="assets/img/catalogo/gat-nat-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Gato de Navidad">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/gat-nat-001.png" alt="Gato de Navidad — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Gato de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Gnomo de Navidad"
+            data-img="assets/img/catalogo/gno-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Gnomo de Navidad">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/gno-001.png" alt="Gnomo de Navidad — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Gnomo de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Hombre de nieve"
+            data-img="assets/img/catalogo/hom-nat-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Hombre de nieve">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/hom-nat-001.png" alt="Hombre de nieve — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Hombre de nieve</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Oso Polar de Navidad"
+            data-img="assets/img/catalogo/oso-nat-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Oso Polar de Navidad">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/oso-nat-001.png" alt="Oso Polar de Navidad — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Oso Polar de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Reno de Navidad"
+            data-img="assets/img/catalogo/ren-nat-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Reno de Navidad">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/ren-nat-001.png" alt="Reno de Navidad — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Reno de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Santa de Navidad"
+            data-img="assets/img/catalogo/san-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Santa de Navidad">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/san-001.png" alt="Santa de Navidad — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Santa de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Servilletero de Navidad"
+            data-img="assets/img/catalogo/svt-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Servilletero de Navidad">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/svt-001.png" alt="Servilletero de Navidad — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Servilletero de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="decoracion" data-tema="navidad"
+            data-tema-label="Navidad" data-nombre="Árbol de Navidad completo"
+            data-img="assets/img/catalogo/arb-001.png"
+            data-desc="Pieza navideña impresa en 3D para decorar la mesa, el árbol o regalar."
+            data-cat="Decoración · Navidad"
+            aria-label="Ver Árbol de Navidad completo">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/arb-001.png" alt="Árbol de Navidad completo — Decoración · Navidad · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Árbol de Navidad completo</span><span class="pieza__cat">Decoración · Navidad</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </section>
+      <!-- Sección Recipientes -->
+      <section class="catalogo-seccion" data-reveal data-seccion="Recipientes" data-tipo="recipientes" id="seccion-recipientes">
+        <header class="catalogo-seccion__cabecera">
+          <h2 class="catalogo-seccion__titulo">Recipientes <sup data-seccion-cuenta>5</sup></h2>
+          <p class="catalogo-seccion__desc">Cajas y recipientes con tapa para regalo o escritorio.</p>
+        </header>
+        <div class="rejilla rejilla--catalogo">
+          <button class="pieza" type="button" data-tipo="recipientes" data-tema="minecraft"
+            data-tema-label="Minecraft" data-nombre="Caja corazón Minecraft"
+            data-img="assets/img/catalogo/rec-001.png"
+            data-desc="Recipiente impreso en 3D, con tapa o sin tapa según el modelo. Ideal para regalo o escritorio."
+            data-cat="Recipientes · Minecraft"
+            aria-label="Ver Caja corazón Minecraft">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/rec-001.png" alt="Caja corazón Minecraft — Recipientes · Minecraft · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Caja corazón Minecraft</span><span class="pieza__cat">Recipientes · Minecraft</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="recipientes" data-tema=""
+            data-tema-label="" data-nombre="Corazón con tapa liso"
+            data-img="assets/img/catalogo/rec-002.png"
+            data-desc="Recipiente impreso en 3D, con tapa o sin tapa según el modelo. Ideal para regalo o escritorio."
+            data-cat="Recipientes"
+            aria-label="Ver Corazón con tapa liso">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/rec-002.png" alt="Corazón con tapa liso — Recipientes · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Corazón con tapa liso</span><span class="pieza__cat">Recipientes</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="recipientes" data-tema=""
+            data-tema-label="" data-nombre="Corazón con tapa moño"
+            data-img="assets/img/catalogo/rec-003.png"
+            data-desc="Recipiente impreso en 3D, con tapa o sin tapa según el modelo. Ideal para regalo o escritorio."
+            data-cat="Recipientes"
+            aria-label="Ver Corazón con tapa moño">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/rec-003.png" alt="Corazón con tapa moño — Recipientes · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Corazón con tapa moño</span><span class="pieza__cat">Recipientes</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="recipientes" data-tema=""
+            data-tema-label="" data-nombre="Corazón sin tapa"
+            data-img="assets/img/catalogo/rec-004.png"
+            data-desc="Recipiente impreso en 3D, con tapa o sin tapa según el modelo. Ideal para regalo o escritorio."
+            data-cat="Recipientes"
+            aria-label="Ver Corazón sin tapa">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/rec-004.png" alt="Corazón sin tapa — Recipientes · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Corazón sin tapa</span><span class="pieza__cat">Recipientes</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+          <button class="pieza" type="button" data-tipo="recipientes" data-tema=""
+            data-tema-label="" data-nombre="Recipiente alto moño"
+            data-img="assets/img/catalogo/rec-005.png"
+            data-desc="Recipiente impreso en 3D, con tapa o sin tapa según el modelo. Ideal para regalo o escritorio."
+            data-cat="Recipientes"
+            aria-label="Ver Recipiente alto moño">
+            <figure class="pieza__foto">
+              <img src="assets/img/catalogo/rec-005.png" alt="Recipiente alto moño — Recipientes · pieza impresa en 3D" width="760" height="570" loading="lazy" decoding="async">
+            </figure>
+            <span class="pieza__cuerpo">
+              <span><span class="pieza__nombre">Recipiente alto moño</span><span class="pieza__cat">Recipientes</span></span>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </section>
+      <p class="catalogo-vacio" hidden>No encontramos piezas con esa búsqueda o esos filtros. Probá con otra combinación o escribinos.</p>
+
+      <div class="catalogo-cta" data-reveal>
+        <div>
+          <h2 class="display">¿No encontrás lo que buscás?</h2>
+          <p>Diseñamos tu pieza desde cero: contanos qué necesitás y te pasamos una propuesta con plazo y opciones.</p>
+        </div>
+        <a class="btn" href="mailto:hola@emet3d.com?subject=Quiero%20una%20pieza%20a%20medida">
+          Contanos tu idea
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie__fila">
+        <a class="pie__marca" href="index.html" aria-label="emet3d">
+          <img src="assets/img/marca/logo-e3d-compacto.svg" alt="E3D" width="400" height="400">
+        </a>
+        <nav class="pie__links" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="index.html#taller">El taller</a>
+          <a href="index.html#organico">Diseño</a>
+          <a href="index.html#contacto">Contacto</a>
+        </nav>
+      </div>
+      <div class="pie__legal">
+        <span>© <span data-anio>2026</span> emet3d — Diseño e impresión 3D</span>
+        <span>Hecho en Uruguay · Impreso capa por capa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ficha ampliada de cada pieza (sin precios) -->
+  <dialog class="dialogo" id="dialogo-pieza" aria-labelledby="dialogo-titulo">
+    <button class="dialogo__cerrar" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="dialogo__grid">
+      <div class="dialogo__foto"><img alt=""></div>
+      <div class="dialogo__info">
+        <span class="etiqueta" data-dialogo-cat></span>
+        <h3 id="dialogo-titulo" data-dialogo-titulo></h3>
+        <p data-dialogo-desc></p>
+        <p class="dialogo__nota">Precio a consultar · Impresión FDM · PLA o PETG · Colores y tamaños a elección</p>
+        <a class="btn" data-dialogo-cta href="mailto:hola@emet3d.com">Consultar esta pieza
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

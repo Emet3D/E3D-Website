@@ -1,0 +1,13 @@
+# Cabeceras de seguridad para hosting estático (Netlify, Cloudflare Pages, etc.).
+# El servidor local de Python no las aplica; por eso el CSP también está en el
+# <meta> de index.html y catalogo.html. No hay scripts inline ni recursos externos.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+
+# Material de trabajo: no se indexa
+/_src/*
+  X-Robots-Tag: noindex

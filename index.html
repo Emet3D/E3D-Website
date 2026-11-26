@@ -1,525 +1,372 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-UY">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>E3D — Diseño e Impresión 3D Premium</title>
-<meta name="description" content="E3D — Transformamos ideas en objetos 3D. Cajas, llaveros, soportes y más. Impresión 3D premium en Rosario, Argentina. Pedidos por Instagram.">
-<meta property="og:title" content="E3D — Diseño e Impresión 3D Premium">
-<meta property="og:description" content="Cajas, llaveros, soportes y más. Impresión 3D premium. Pedinos por Instagram.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://emet3d.github.io/E3D-Website/">
-<meta property="og:image" content="https://emet3d.github.io/E3D-Website/images/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="E3D — Diseño e Impresión 3D Premium">
-<meta name="twitter:description" content="Cajas, llaveros, soportes y más. Impresión 3D premium. Pedinos por Instagram.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://code.jquery.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://e3d-pago.emet3d.workers.dev; form-action 'none'; base-uri 'self'; upgrade-insecure-requests">
-<link rel="canonical" href="https://emet3d.github.io/E3D-Website/">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Store",
-  "name": "E3D",
-  "description": "Diseño e impresión 3D premium. Cajas, llaveros, soportes y más.",
-  "url": "https://e3d.com.ar",
-  "telephone": "",
-  "email": "",
-  "address": { "@type": "PostalAddress", "addressLocality": "Rosario", "addressCountry": "AR" },
-  "sameAs": ["https://www.instagram.com/emet3d/"],
-  "makesOffer": [
-    { "@type": "Offer", "name": "Caja de Figuritas 40und", "price": "6000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Caja de Figuritas 60und", "price": "8000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Caja de Figuritas 80und", "price": "10000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Cierre Bolsa Blanco x4", "price": "2000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Cierre Bolsa Celeste x4", "price": "2000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Cierre Bolsa Negro x4", "price": "2000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Soporte de Llaves", "price": "8000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Soporte para Celular", "price": "2500", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Exhibidor de Llaveros", "price": "4000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Llavero Copa 2D", "price": "2000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Llavero Copa 3D", "price": "2000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Llavero Arg Messi", "price": "2000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Llavero Motor", "price": "2000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Maceta Textura Agujeros", "price": "3000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Maceta Textura Agujeros Negro", "price": "3000", "priceCurrency": "ARS" },
-    { "@type": "Offer", "name": "Maceta Textura Papel Arrugado", "price": "3000", "priceCurrency": "ARS" }
-  ]
-}
-</script>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Seguridad: solo recursos propios, sin scripts inline. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>emet3d — Diseño e impresión 3D</title>
+  <meta name="description" content="emet3d es un taller de diseño e impresión 3D. Diseñamos, imprimimos y terminamos piezas únicas: macetas, figuras, decoración, repuestos y series cortas.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="emet3d — Diseño e impresión 3D">
+  <meta property="og:description" content="Del archivo al objeto: diseño orgánico, paramétrico e impresión 3D multicolor.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/inicio/bambu-a1-combo.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/marca/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
 
-<nav>
-  <a href="#" class="nav-logo">E<span>3</span>D</a>
-  <button class="hamburger" aria-label="Menú">
-    <span></span><span></span><span></span>
+  <!-- Home de emet3d. HTML a mano; si algo se desacomoda,
+       el CSS tiene el mismo nombre de sección. -->
+  <a class="salto-contenido" href="#inicio">Saltar al contenido</a>
+
+  <div class="grano" aria-hidden="true"></div>
+  <div class="vineta" aria-hidden="true"></div>
+  <div class="luz-cursor" aria-hidden="true"></div>
+  <div class="progreso" aria-hidden="true"><span class="progreso__barra"></span></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a class="marca" href="index.html" aria-label="emet3d — inicio">
+      <img class="marca__logo" src="assets/img/marca/logo-e3d-compacto.svg" alt="E3D" width="400" height="400">
+    </a>
+
+    <nav class="nav__links" aria-label="Navegación principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="#taller">El taller</a>
+      <a class="nav__cta" href="#contacto">Hablemos</a>
+    </nav>
+
+    <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu-movil" id="menu-movil">
+    <a href="index.html"><span>01</span>Inicio</a>
+    <a href="catalogo.html"><span>02</span>Catálogo</a>
+    <a href="#taller"><span>03</span>El taller</a>
+    <a href="#organico"><span>04</span>Diseño</a>
+    <a href="#contacto"><span>05</span>Hablemos</a>
+    <p class="menu-movil__pie">Diseño e impresión 3D · Uruguay</p>
+  </div>
+
+  <!-- Flecha flotante: avanza a la siguiente sección con scroll animado -->
+  <button class="flecha-scroll" type="button" aria-label="Ir a la siguiente sección">
+    <span class="flecha-scroll__aro" aria-hidden="true"></span>
+    <span class="flecha-scroll__badge" data-flecha-badge>01 / 06</span>
+    <svg class="flecha-scroll__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
   </button>
-  <div class="nav-links">
-    <a href="#catalogo">Catálogo</a>
-    <a href="#variantes">Variantes</a>
-    <a href="#como-comprar">Cómo comprar</a>
-    <a href="#contacto">Contacto</a>
-  </div>
-  <div class="nav-right">
-    <button class="cart-btn" id="cartToggle" aria-label="Carrito">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
-    <a href="https://www.instagram.com/emet3d/" target="_blank" rel="noopener noreferrer" class="nav-cta">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
-      @emet3d
-    </a>
-  </div>
-</nav>
 
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Impresión 3D Premium</div>
-    <h1>Diseño digital.<br>Objeto real.<span class="highlight"> Sin límites.</span></h1>
-    <p>Transformamos ideas en objetos tridimensionales con precisión milimétrica. Cada pieza es única, impresa en materiales de primera calidad.</p>
-    <div class="hero-actions">
-      <a href="#catalogo" class="btn-primary">
-        Ver catálogo
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="https://www.instagram.com/emet3d/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
-        Instagram
-      </a>
-    </div>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero__fondo" aria-hidden="true">
+        <div class="hero__halo"></div>
+        <div class="hero__piso"></div>
+        <div class="hero__linea"></div>
+        <div class="orbita orbita--1"></div>
+        <div class="orbita orbita--2"></div>
+      </div>
 
-  </div>
-</section>
+      <h1 class="sr-only">emet3d — diseño e impresión 3D</h1>
 
-<section class="special-section" id="especial">
-  <div class="special-badge">Día del Padre</div>
-  <div class="special-content">
-    <div class="special-header">
-      <h2>Regalales un detalle único</h2>
-      <p>Impresión 3D con la calidad que se merecen.</p>
-    </div>
-    <div class="special-carousel-wrapper">
-      <div class="special-track">
-        <div class="special-card">
-          <img src="images/fotos sin nada/soporte llaves.png" alt="Soporte de Llaves" loading="lazy">
-          <div class="special-card-info">
-            <h4>Soporte de Llaves</h4>
-            <span class="special-price">$8.000</span>
+      <div class="hero__contenido">
+        <p class="eyebrow hero__eyebrow"><i></i>Taller de diseño e impresión 3D</p>
+
+        <div class="hero__logo">
+          <div class="hero__logo-inner">
+            <img src="assets/img/marca/logo-e3d.svg" alt="Logotipo E3D de emet3d" width="400" height="400" fetchpriority="high">
           </div>
         </div>
-        <div class="special-card">
-          <img src="images/fotos sin nada/soporte para telefono negro.png" alt="Soporte para Celular" loading="lazy">
-          <div class="special-card-info">
-            <h4>Soporte para Celular</h4>
-            <span class="special-price">$2.500</span>
+
+        <p class="hero__bajada">
+          Convertimos ideas en objetos reales: <b>diseñamos, imprimimos y terminamos</b>
+          piezas únicas. Desde el repuesto que ya no se consigue hasta el regalo
+          que nadie más tiene.
+        </p>
+
+        <div class="hero__acciones">
+          <a class="btn" href="catalogo.html">
+            Ver catálogo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--fantasma" href="#taller">Conocer el taller</a>
+        </div>
+
+        <ul class="hero__meta">
+          <li>Impresión FDM</li>
+          <li>Diseño a medida</li>
+          <li>Series cortas</li>
+        </ul>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">Scrolleá<i></i></div>
+    </section>
+
+    <!-- TALLER -->
+    <section class="seccion taller" id="taller">
+      <div class="wrap">
+        <div class="split">
+          <div class="escenario" data-tilt="5" data-reveal>
+            <div class="escenario__brillo" aria-hidden="true"></div>
+            <div class="escenario__maquina">
+              <picture>
+                <source type="image/webp" srcset="assets/img/inicio/bambu-a1-combo.webp">
+                <img src="assets/img/inicio/bambu-a1-combo.png" alt="Impresora 3D del taller" width="1400" height="1089">
+              </picture>
+            </div>
+            <div class="escenario__piso" aria-hidden="true"></div>
+          </div>
+
+          <div class="split__texto">
+            <p class="eyebrow" data-reveal>01 — El taller</p>
+            <h2 class="display" data-reveal style="--d:70ms">Un taller chico, <em>reglas claras</em>.</h2>
+            <p class="parrafo" data-reveal style="--d:130ms">
+              emet3d empezó hace un año, por aburrimiento. Una sola impresora, un año
+              de experiencia y diseño todavía básico, en aprendizaje constante.
+            </p>
+            <ul class="lista" data-reveal style="--d:190ms">
+              <li>Puntualidad<small>Se entrega en la fecha acordada. Si hay una demora, se avisa con antelación, no a último momento.</small></li>
+              <li>Devolución<small>Si un diseño no se puede resolver, se devuelve el dinero y se avisa.</small></li>
+              <li>Terminación<small>Si la pieza impresa tiene detalles visuales leves, se rehace hasta que la terminación sea la esperada. El FDM deja líneas y altura de capa visibles; el postprocesado es acotado.</small></li>
+            </ul>
           </div>
         </div>
-        <div class="special-card">
-          <img src="images/fotos sin nada/llavero copa 3d.png" alt="Llavero" loading="lazy">
-          <div class="special-card-info">
-            <h4>Llaveros</h4>
-            <span class="special-price">$2.000</span>
+      </div>
+    </section>
+
+    <!-- ORGÁNICO -->
+    <section class="seccion seccion--borde" id="organico">
+      <div class="wrap">
+        <div class="seccion__cabecera">
+          <div class="cabecera-bloque">
+            <p class="eyebrow" data-reveal>02 — Diseño orgánico</p>
+            <h2 class="display" data-reveal style="--d:70ms">Formas que se sienten <em>vivas</em>.</h2>
+          </div>
+          <p class="parrafo" data-reveal style="--d:140ms">
+            Curvas continuas, volúmenes blandos y superficies que invitan a tocar.
+            El diseño orgánico toma de la naturaleza aquello que una línea recta no puede contar.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="split__texto">
+            <p class="parrafo" data-reveal>
+              Modelamos esculpiendo en digital, capa por capa, hasta que la pieza tiene
+              la expresión justa. Sin aristas duras: cada forma acompaña el gesto de
+              quien la va a usar.
+            </p>
+            <p class="parrafo" data-reveal style="--d:60ms">
+              El ajolote sentado es una de nuestras piezas favoritas: cabeza redonda,
+              branquias en abanico y una sonrisa que aparece sola. Así se siente el
+              diseño orgánico cuando la forma acompaña al gesto.
+            </p>
+
+            <ul class="lista" data-reveal style="--d:120ms">
+              <li>Escultura digital<small>Formas libres modeladas a mano, sin reglas rígidas.</small></li>
+              <li>Textura y detalle<small>Branquias, panza y gestos: lo que hace que la pieza se sienta viva.</small></li>
+              <li>Pensado para el tacto<small>Bordes suaves y pesos equilibrados, listos para regalar.</small></li>
+            </ul>
+          </div>
+
+          <div class="media media--cuadro" data-tilt="7" data-reveal style="--d:100ms">
+            <div class="media__escena">
+              <figure class="media__marco">
+                <img src="assets/img/inicio/organico.png" alt="Ajolote sentado de diseño orgánico, con branquias en abanico" width="1000" height="1000" loading="lazy" decoding="async">
+                <span class="media__etiqueta"><i aria-hidden="true"></i>Diseño orgánico</span>
+                <span class="media__cota" aria-hidden="true">Superficies continuas · capa 0,2 mm</span>
+              </figure>
+              <figure class="media__mini">
+                <img src="assets/img/inicio/organico-detalle.png" alt="Vista lateral del ajolote sentado, con sus branquias" width="640" height="480" loading="lazy" decoding="async">
+              </figure>
+            </div>
+            <div class="plano__pie">
+              <span>Ajolote sentado · Pieza orgánica</span>
+              <span>PLA · capa 0,20 mm</span>
+            </div>
           </div>
         </div>
-        <div class="special-card">
-          <img src="images/fotos sin nada/caja de figuritas 40und tapa deslizante.png" alt="Caja de Figuritas" loading="lazy">
-          <div class="special-card-info">
-            <h4>Caja de Figuritas</h4>
-            <span class="special-price">$6.000</span>
+      </div>
+    </section>
+
+    <!-- PARAMÉTRICO -->
+    <section class="seccion seccion--borde" id="parametrico">
+      <div class="wrap">
+        <div class="seccion__cabecera">
+          <div class="cabecera-bloque">
+            <p class="eyebrow" data-reveal>03 — Diseño paramétrico</p>
+            <h2 class="display" data-reveal style="--d:70ms">Medidas que obedecen <em>a una regla</em>.</h2>
+          </div>
+          <p class="parrafo" data-reveal style="--d:140ms">
+            La pieza se construye a partir de parámetros: medidas, espesores, ángulos y
+            repeticiones. Cambiás un valor y el modelo se actualiza solo.
+          </p>
+        </div>
+
+        <div class="split split--invertido">
+          <div class="media media--plano" data-tilt="5" data-reveal>
+            <div class="media__escena">
+              <figure class="media__marco">
+                <picture>
+                  <source media="(max-width:640px)" srcset="assets/img/inicio/parametrico-movil.png">
+                  <img src="assets/img/inicio/parametrico.png" alt="Engranaje paramétrico de dientes rectos y perforaciones, impreso en 3D" width="1500" height="857" loading="lazy" decoding="async">
+                </picture>
+                <span class="media__etiqueta"><i aria-hidden="true"></i>Pieza paramétrica</span>
+              </figure>
+              <figure class="media__mini">
+                <img src="assets/img/inicio/parametrico-lateral.png" alt="Vista lateral del engranaje paramétrico" width="800" height="600" loading="lazy" decoding="async">
+              </figure>
+            </div>
+            <div class="plano__pie">
+              <span>Engranaje paramétrico · Pieza paramétrica</span>
+              <span>PLA · capa 0,16 mm</span>
+            </div>
+          </div>
+
+          <div class="split__texto">
+            <p class="parrafo" data-reveal>
+              Así logramos piezas que encajan exacto, series idénticas entre sí y ajustes
+              en minutos cuando algo tiene que ser distinto. Este engranaje nace de un
+              radio, una cantidad de dientes, un espesor y las perforaciones: cambiás un
+              valor y el modelo se regenera.
+            </p>
+            <p class="parrafo" data-reveal style="--d:60ms">
+              Cada medida responde a una intención: que la pieza resista, que entre justa,
+              que se pueda imprimir sin soportes. Nada queda librado al ojo.
+            </p>
+
+            <ul class="lista" data-reveal style="--d:120ms">
+              <li>Precisión repetible<small>Tolerancias controladas para que cada unidad encaje igual.</small></li>
+              <li>Cambios sin rehacer<small>Un parámetro distinto y la pieza se regenera.</small></li>
+              <li>Series y prototipos<small>De la primera prueba al lote final con el mismo modelo.</small></li>
+            </ul>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section" id="catalogo">
-  <div class="section-header">
-    <div class="section-tag">Catálogo</div>
-    <h2 class="section-title">Diseños esenciales</h2>
-    <p class="section-desc">Seleccioná un producto, elegí color o tamaño y agregalo al carrito.</p>
-  </div>
-  <div class="catalog-tabs fade-up">
-    <button class="catalog-tab active" data-cat="todo">Todo</button>
-    <button class="catalog-tab" data-cat="Cajas">Cajas</button>
-    <button class="catalog-tab" data-cat="Cierres">Cierres</button>
-    <button class="catalog-tab" data-cat="Soportes">Soportes</button>
-    <button class="catalog-tab" data-cat="Llaveros">Llaveros</button>
-    <button class="catalog-tab" data-cat="Macetas">Macetas</button>
-  </div>
-  <div class="catalog-layout">
-    <div class="catalog-featured fade-up">
-      <div class="product-image">
-        <div class="glow"></div>
-        <div class="placeholder-icon" style="font-size:64px; opacity:0.15;">&#128230;</div>
-        <img src="" alt="Producto destacado" class="hidden" loading="lazy">
-      </div>
-      <div class="product-info">
-        <div class="category">Cajas</div>
-        <h3>Caja de Figuritas 40und</h3>
-        <p class="desc">Caja con tapa deslizante para 40 figuritas. Ideal para coleccionistas y regalos empresariales.</p>
-        <div class="variant-selector" style="display:none;">
-          <div class="variant-options"></div>
+    <!-- CATÁLOGO -->
+    <section class="seccion seccion--borde catalogo-destacado" id="catalogo">
+      <div class="wrap">
+        <div class="seccion__cabecera">
+          <div class="cabecera-bloque">
+            <p class="eyebrow" data-reveal>04 — Catálogo</p>
+            <h2 class="display" data-reveal style="--d:70ms">Lo que ya hacemos. <em>Lo que podemos hacer.</em></h2>
+          </div>
+          <p class="parrafo" data-reveal style="--d:140ms">
+            Macetas, figuras, decoración y piezas funcionales. Todo se imprime a pedido y
+            se puede personalizar en color, tamaño y terminación.
+          </p>
         </div>
-        <div class="price">$6.000</div>
-        <div class="qty-selector" style="display:none;">
-          <button class="qty-btn qty-minus">−</button>
-          <span class="qty-value">1</span>
-          <button class="qty-btn qty-plus">+</button>
-          <span class="qty-total"></span>
-        </div>
-        <button class="btn-add-cart" data-id="caja-40" data-name="Caja de Figuritas 40und" data-price="6000">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          Agregar
-        </button>
-      </div>
-    </div>
-    <div class="catalog-list fade-up">
-      <div class="catalog-item active" data-name="Caja de Figuritas" data-category="Cajas" data-desc="Caja con tapa deslizante para figuritas. Ideal para coleccionistas." data-price="$6.000" data-price-num="6000" data-id="caja-40" data-img="images/fotos sin nada/caja de figuritas 40und tapa deslizante.png" data-variants='[{"id":"caja-40","name":"Caja de Figuritas 40und","label":"40und","img":"images/fotos sin nada/caja de figuritas 40und tapa deslizante.png","price":"6000","priceLabel":"$6.000"},{"id":"caja-60","name":"Caja de Figuritas 60und","label":"60und","img":"images/fotos sin nada/caja de figuritas 40und tapa deslizante.png","price":"8000","priceLabel":"$8.000"},{"id":"caja-80","name":"Caja de Figuritas 80und","label":"80und","img":"images/fotos sin nada/caja de figuritas 40und tapa deslizante.png","price":"10000","priceLabel":"$10.000"}]'>
-        <div class="item-info">
-          <h4>Caja de Figuritas</h4>
-          <p>40 · 60 · 80 unidades</p>
-          <div class="item-price">$6.000</div>
-        </div>
-        <button class="btn-sm-cart" title="Agregar">+</button>
-      </div>
-      <div class="catalog-item" data-name="Cierre para Bolsa x4" data-category="Cierres" data-desc="Pack de 4 cierres plásticos para bolsas. Disponible en 3 colores." data-price="$2.000" data-price-num="2000" data-id="cierre-blanco" data-img="images/fotos sin nada/cierre bolsa blanco.png" data-variants='[{"id":"cierre-blanco","name":"Cierre Bolsa Blanco x4","label":"Blanco","img":"images/fotos sin nada/cierre bolsa blanco.png","price":"2000","priceLabel":"$2.000"},{"id":"cierre-celeste","name":"Cierre Bolsa Celeste x4","label":"Celeste","img":"images/fotos sin nada/cierre bolsa celeste.png","price":"2000","priceLabel":"$2.000"},{"id":"cierre-negro","name":"Cierre Bolsa Negro x4","label":"Negro","img":"images/fotos sin nada/cierre bolsa negro.png","price":"2000","priceLabel":"$2.000"}]'>
-        <div class="item-info">
-          <h4>Cierre para Bolsa x4</h4>
-          <p>Blanco · Celeste · Negro</p>
-          <div class="item-price">$2.000</div>
-        </div>
-        <button class="btn-sm-cart" title="Agregar">+</button>
-      </div>
-      <div class="catalog-item" data-name="Soporte de Llaves" data-category="Soportes" data-desc="Soporte resistente para llaves. Diseño funcional y duradero." data-price="$8.000" data-price-num="8000" data-id="soporte-llaves" data-img="images/fotos sin nada/soporte llaves.png" data-variants="">
-        <div class="item-info">
-          <h4>Soporte de Llaves</h4>
-          <p>Resistente · Funcional</p>
-          <div class="item-price">$8.000</div>
-        </div>
-        <button class="btn-sm-cart" title="Agregar">+</button>
-      </div>
-      <div class="catalog-item" data-name="Soporte para Celular" data-category="Soportes" data-desc="Soporte minimalista para celular. Compatible con cualquier teléfono." data-price="$2.500" data-price-num="2500" data-id="soporte-celular" data-img="images/fotos sin nada/soporte para telefono negro.png" data-variants="">
-        <div class="item-info">
-          <h4>Soporte para Celular</h4>
-          <p>Negro · Universal</p>
-          <div class="item-price">$2.500</div>
-        </div>
-        <button class="btn-sm-cart" title="Agregar">+</button>
-      </div>
-      <div class="catalog-item" data-name="Exhibidor de Llaveros" data-category="Exhibidores" data-desc="Exhibidor de acrílico para llaveros. Ideal para puntos de venta." data-price="$4.000" data-price-num="4000" data-id="exhibidor-llavero" data-img="images/fotos sin nada/exhibidor de llavero negro.png" data-variants="">
-        <div class="item-info">
-          <h4>Exhibidor de Llaveros</h4>
-          <p>Acrílico · Negro</p>
-          <div class="item-price">$4.000</div>
-        </div>
-        <button class="btn-sm-cart" title="Agregar">+</button>
-      </div>
-      <div class="catalog-item" data-name="Llaveros" data-category="Llaveros" data-desc="Llaveros personalizados. 1u $2.000 · 5u c/u $1.500 · 10u c/u $1.200. Elegí tu diseño." data-price="$2.000" data-price-num="2000" data-id="llavero-copa-2d" data-img="images/fotos sin nada/llavero copa 2d.png" data-tiered="true" data-variants='[{"id":"llavero-copa-2d","name":"Llavero Copa 2D","label":"Copa 2D","img":"images/fotos sin nada/llavero copa 2d.png","price":"2000","priceLabel":"$2.000"},{"id":"llavero-copa-3d","name":"Llavero Copa 3D","label":"Copa 3D","img":"images/fotos sin nada/llavero copa 3d.png","price":"2000","priceLabel":"$2.000"},{"id":"llavero-messi","name":"Llavero Arg Messi","label":"Arg Messi","img":"images/fotos sin nada/llavero arg messi.png","price":"2000","priceLabel":"$2.000"},{"id":"llavero-motor","name":"Llavero Motor","label":"Motor","img":"images/fotos sin nada/llavero motor.png","price":"2000","priceLabel":"$2.000"}]'>
-        <div class="item-info">
-          <h4>Llaveros</h4>
-          <p>Copa 2D · Copa 3D · Arg Messi · Motor</p>
-          <div class="item-price">$2.000</div>
-        </div>
-        <button class="btn-sm-cart" title="Agregar">+</button>
-      </div>
-      <div class="catalog-item" data-name="Macetas" data-category="Macetas" data-desc="Macetas texturizadas impresas en 3D. Ideales para cactus y suculentas." data-price="$3.000" data-price-num="3000" data-id="maceta-agujeros" data-img="images/fotos sin nada/maceta textura agujeros.png" data-variants='[{"id":"maceta-agujeros","name":"Maceta Textura Agujeros","label":"Agujeros","img":"images/fotos sin nada/maceta textura agujeros.png","price":"3000","priceLabel":"$3.000"},{"id":"maceta-agujeros-negro","name":"Maceta Textura Agujeros Negro","label":"Agujeros Negro","img":"images/fotos sin nada/maceta textura agujeros negro.png","price":"3000","priceLabel":"$3.000"},{"id":"maceta-papel","name":"Maceta Textura Papel Arrugado","label":"Papel Arrugado","img":"images/fotos sin nada/maceta textura papel.png","price":"3000","priceLabel":"$3.000"}]'>
-        <div class="item-info">
-          <h4>Macetas</h4>
-          <p>Agujeros · Agujeros Negro · Papel Arrugado</p>
-          <div class="item-price">$3.000</div>
-        </div>
-        <button class="btn-sm-cart" title="Agregar">+</button>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="variants-section" id="variantes">
-  <div class="section-header">
-    <div class="section-tag">Variantes</div>
-    <h2 class="section-title">Todos los diseños</h2>
-    <p class="section-desc">Explorá las variantes de cada producto: colores, tamaños y modelos.</p>
-  </div>
-  <div class="carousel-wrapper fade-up">
-    <button class="carousel-btn prev">&#8592;</button>
-    <button class="carousel-btn next">&#8594;</button>
-    <div class="carousel-track">
-      <div class="carousel-card" data-id="caja-40" data-name="Caja de Figuritas 40und" data-price="6000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/caja de figuritas 40und tapa deslizante.png" alt="Caja de Figuritas 40und" loading="lazy">
+        <div class="catalogo-destacado__cats" data-reveal>
+          <a href="catalogo.html#seccion-macetas">Macetas</a>
+          <a href="catalogo.html#seccion-clickers">Clickers</a>
+          <a href="catalogo.html#seccion-llaveros">Llaveros</a>
+          <a href="catalogo.html#seccion-figuras">Figuras</a>
+          <a href="catalogo.html#seccion-decoracion">Decoración</a>
+          <a href="catalogo.html#seccion-recipientes">Recipientes</a>
         </div>
-        <div class="carousel-info">
-          <div class="variant-label">Caja Figuritas</div>
-          <h4>40 unidades</h4>
-          <div class="variant-price">$6.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="soporte-llaves" data-name="Soporte de Llaves" data-price="8000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/soporte llaves.png" alt="Soporte de Llaves" loading="lazy">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Soporte Llaves</div>
-          <h4>Resistente</h4>
-          <div class="variant-price">$8.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="soporte-celular" data-name="Soporte para Celular" data-price="2500">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/soporte para telefono negro.png" loading="lazy" alt="Soporte para Celular">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Soporte Celular</div>
-          <h4>Universal</h4>
-          <div class="variant-price">$2.500</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="exhibidor-llavero" data-name="Exhibidor de Llaveros" data-price="4000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/exhibidor de llavero negro.png" loading="lazy" alt="Exhibidor de Llaveros">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Exhibidor</div>
-          <h4>Acrílico negro</h4>
-          <div class="variant-price">$4.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="cierre-blanco" data-name="Cierre Bolsa Blanco x4" data-price="2000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/cierre bolsa blanco.png" loading="lazy" alt="Cierre Bolsa Blanco x4">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Cierre Blanco</div>
-          <h4>Pack x4</h4>
-          <div class="variant-price">$2.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="cierre-celeste" data-name="Cierre Bolsa Celeste x4" data-price="2000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/cierre bolsa celeste.png" loading="lazy" alt="Cierre Bolsa Celeste x4">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Cierre Celeste</div>
-          <h4>Pack x4</h4>
-          <div class="variant-price">$2.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="cierre-negro" data-name="Cierre Bolsa Negro x4" data-price="2000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/cierre bolsa negro.png" loading="lazy" alt="Cierre Bolsa Negro x4">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Cierre Negro</div>
-          <h4>Pack x4</h4>
-          <div class="variant-price">$2.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="llavero-copa-2d" data-name="Llavero Copa 2D" data-price="2000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/llavero copa 2d.png" loading="lazy" alt="Llavero Copa 2D">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Llavero</div>
-          <h4>Copa 2D</h4>
-          <div class="variant-price">$2.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="llavero-copa-3d" data-name="Llavero Copa 3D" data-price="2000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/llavero copa 3d.png" loading="lazy" alt="Llavero Copa 3D">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Llavero</div>
-          <h4>Copa 3D</h4>
-          <div class="variant-price">$2.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="llavero-messi" data-name="Llavero Arg Messi" data-price="2000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/llavero arg messi.png" loading="lazy" alt="Llavero Arg Messi">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Llavero</div>
-          <h4>Arg Messi</h4>
-          <div class="variant-price">$2.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="llavero-motor" data-name="Llavero Motor" data-price="2000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/llavero motor.png" loading="lazy" alt="Llavero Motor">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Llavero</div>
-          <h4>Motor</h4>
-          <div class="variant-price">$2.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="maceta-agujeros" data-name="Maceta Textura Agujeros" data-price="3000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/maceta textura agujeros.png" loading="lazy" alt="Maceta Textura Agujeros">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Maceta</div>
-          <h4>Textura Agujeros</h4>
-          <div class="variant-price">$3.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="maceta-agujeros-negro" data-name="Maceta Textura Agujeros Negro" data-price="3000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/maceta textura agujeros negro.png" loading="lazy" alt="Maceta Textura Agujeros Negro">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Maceta</div>
-          <h4>Agujeros Negro</h4>
-          <div class="variant-price">$3.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-      <div class="carousel-card" data-id="maceta-papel" data-name="Maceta Textura Papel Arrugado" data-price="3000">
-        <div class="carousel-image">
-          <div class="carousel-glow"></div>
-          <img src="images/fotos sin nada/maceta textura papel.png" loading="lazy" alt="Maceta Textura Papel Arrugado">
-        </div>
-        <div class="carousel-info">
-          <div class="variant-label">Maceta</div>
-          <h4>Papel Arrugado</h4>
-          <div class="variant-price">$3.000</div>
-          <button class="btn-sm-cart variant-add" title="Agregar">+</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="section how-section" id="como-comprar">
-  <div class="section-header">
-    <div class="section-tag">Cómo comprar</div>
-    <h2 class="section-title">Así de fácil</h2>
-    <p class="section-desc">Tres pasos y tenés tu producto. Pagá con Mercado Pago, seguro y sin vueltas.</p>
-  </div>
-  <div class="how-grid fade-up">
-    <div class="how-step">
-      <div class="how-num">1</div>
-      <h3>Elegí y agregá</h3>
-      <p>Navegá el catálogo, seleccioná el color o tamaño que quieras y agregá los productos al carrito. Podés ajustar las cantidades antes de comprar.</p>
-    </div>
-    <div class="how-arrow">
-      <span>&#8594;</span>
-    </div>
-    <div class="how-step">
-      <div class="how-num">2</div>
-      <h3>Envíá el pedido</h3>
-      <p>Tocá "Enviar pedido". Elegí "Pagar con Mercado Pago" y completá el pago en la web segura de MP.</p>
-    </div>
-    <div class="how-arrow">
-      <span>&#8594;</span>
-    </div>
-    <div class="how-step">
-      <div class="how-num">3</div>
-      <h3>Pagá con Mercado Pago</h3>
-      <p>Elegí pagar con Mercado Pago al enviar el pedido. Te redirige al checkout seguro. Podés pagar con tarjeta, débito, efectivo o saldo MP. Después coordinamos el envío.</p>
-    </div>
-  </div>
-  <div class="how-payment fade-up">
-    <div class="payment-box">
-      <h3>Medios de pago</h3>
-      <div class="payment-methods">
-        <span class="payment-method">Transferencia bancaria</span>
-        <span class="payment-method">Mercado Pago</span>
-        <span class="payment-method">Efectivo</span>
+        <div class="rejilla">
+          <a class="pieza" href="catalogo.html#seccion-macetas" data-reveal>
+            <figure class="pieza__foto"><img src="assets/img/catalogo/mac-001.png" alt="Maceta Gato Abrazado impresa en 3D" width="760" height="570" loading="lazy" decoding="async"></figure>
+            <div class="pieza__cuerpo">
+              <div><span class="pieza__nombre">Maceta Gato Abrazado</span><span class="pieza__cat">Macetas</span></div>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </div>
+          </a>
+
+          <a class="pieza" href="catalogo.html#seccion-macetas" data-reveal style="--d:70ms">
+            <figure class="pieza__foto"><img src="assets/img/catalogo/mac-013.png" alt="Maceta Torsión impresa en 3D" width="760" height="570" loading="lazy" decoding="async"></figure>
+            <div class="pieza__cuerpo">
+              <div><span class="pieza__nombre">Maceta Torsión</span><span class="pieza__cat">Macetas</span></div>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </div>
+          </a>
+
+          <a class="pieza" href="catalogo.html#seccion-decoracion" data-reveal style="--d:140ms">
+            <figure class="pieza__foto"><img src="assets/img/catalogo/svt-001.png" alt="Servilletero de Navidad impreso en 3D" width="760" height="570" loading="lazy" decoding="async"></figure>
+            <div class="pieza__cuerpo">
+              <div><span class="pieza__nombre">Servilletero de Navidad</span><span class="pieza__cat">Decoración · Navidad</span></div>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </div>
+          </a>
+
+          <a class="pieza" href="catalogo.html#seccion-clickers" data-reveal style="--d:210ms">
+            <figure class="pieza__foto"><img src="assets/img/catalogo/clk-017.png" alt="Clicker Pokéball impreso en 3D" width="760" height="570" loading="lazy" decoding="async"></figure>
+            <div class="pieza__cuerpo">
+              <div><span class="pieza__nombre">Clicker Pokéball</span><span class="pieza__cat">Clickers · Pokémon</span></div>
+              <span class="pieza__flecha"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="catalogo-pie" data-reveal>
+          <p>El catálogo completo tiene 74 piezas y sigue creciendo. Si no encontrás lo que buscás, lo diseñamos.</p>
+          <a class="btn btn--fantasma" href="catalogo.html">
+            Ver catálogo completo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+      <div class="wrap contacto__interior">
+        <p class="eyebrow" data-reveal>05 — Hablemos</p>
+        <h2 class="display contacto__titulo" data-reveal style="--d:60ms">¿Tenés una idea?<span>La hacemos objeto.</span></h2>
+        <p class="contacto__bajada" data-reveal style="--d:120ms">
+          Contanos qué necesitás: una pieza, un regalo, una serie chica o un repuesto
+          imposible. Te respondemos con una propuesta y un presupuesto claro.
+        </p>
+        <div class="contacto__acciones" data-reveal style="--d:180ms">
+          <a class="btn" href="mailto:hola@emet3d.com?subject=Consulta%20desde%20la%20web%20emet3d">
+            Escribinos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>
+          <a class="btn btn--fantasma" href="https://instagram.com/emet3d" target="_blank" rel="noopener noreferrer">
+            Instagram
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+        </div>
+        <ul class="contacto__datos" data-reveal style="--d:240ms">
+          <li><a href="mailto:hola@emet3d.com">hola@emet3d.com</a></li>
+          <li>Uruguay</li>
+          <li>Respuesta en 24 h</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie__fila">
+        <a class="pie__marca" href="index.html" aria-label="emet3d">
+          <img src="assets/img/marca/logo-e3d-compacto.svg" alt="E3D" width="400" height="400">
+        </a>
+        <nav class="pie__links" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="#taller">El taller</a>
+          <a href="#organico">Diseño</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+      <div class="pie__legal">
+        <span>© <span data-anio>2026</span> emet3d — Diseño e impresión 3D</span>
+        <span>Hecho en Uruguay · Impreso capa por capa</span>
       </div>
     </div>
-    <div class="payment-box">
-      <h3>Envío</h3>
-      <p>Lo coordinamos por Instagram después del pago. Hacemos envíos en Rosario y alrededores.</p>
-    </div>
-  </div>
-</section>
+  </footer>
 
-<section class="cta-section" id="contacto">
-  <h2 class="fade-up">¿Tenés una idea?</h2>
-  <p class="fade-up">Escribinos por Instagram y te respondemos con el diseño, el presupuesto y el tiempo de entrega. También podés pedir directo desde el catálogo y pagar con Mercado Pago.</p>
-  <div class="cta-actions fade-up">
-    <a href="https://www.instagram.com/emet3d/" target="_blank" rel="noopener noreferrer" class="btn-instagram">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5" fill="#0d0d0d"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
-      @emet3d
-    </a>
-  </div>
-</section>
-
-<footer>
-  <div>
-    <a href="#" class="nav-logo footer-logo">E<span>3</span>D</a>
-  </div>
-  <div class="footer-links">
-    <a href="#catalogo">Catálogo</a>
-    <a href="#variantes">Variantes</a>
-    <a href="#como-comprar">Cómo comprar</a>
-    <a href="#contacto">Contacto</a>
-  </div>
-  <div class="footer-copy">&copy; 2026 E3D — Diseño e impresión 3D</div>
-</footer>
-
-<!-- Cart sidebar -->
-<div class="cart-overlay" id="cartOverlay"></div>
-<div class="cart-sidebar" id="cartSidebar">
-  <div class="cart-header">
-    <h3>Carrito</h3>
-    <button class="cart-close" id="cartClose">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
-  <div class="cart-items" id="cartItems">
-    <div class="cart-empty">Tu carrito está vacío</div>
-  </div>
-  <div class="cart-footer" id="cartFooter" style="display:none;">
-    <div class="cart-total">
-      <span>Total</span>
-      <span id="cartTotal">$0</span>
-    </div>
-    <div class="cart-footer-actions">
-      <button class="btn-checkout" id="checkoutBtn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        Enviar pedido
-      </button>
-      <button class="btn-clear-cart" id="clearCartBtn" title="Vaciar carrito">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      </button>
-    </div>
-    <p class="checkout-note">Pago seguro con Mercado Pago</p>
-  </div>
-</div>
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
-<script src="script.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

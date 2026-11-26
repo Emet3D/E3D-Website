@@ -1,10 +1,11 @@
-server.py
-.certs/
-ig_template/
-__pycache__/
-*.pyc
-iniciar_servidor.bat
+# Sistema
+Thumbs.db
+.DS_Store
+desktop.ini
 
-mp_server.py
-mp_local_server.py
-tunnel*.log
+# Temporales
+*.tmp
+*.log
+
+# Respaldos locales que no hacen falta en el repo
+_src/respaldo/

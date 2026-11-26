@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" role="img" aria-label="E3D">
+  <defs>
+    <linearGradient id="crema" gradientUnits="userSpaceOnUse" x1="0" y1="142" x2="0" y2="258">
+      <stop offset="0" stop-color="#FFFDFB"/>
+      <stop offset=".55" stop-color="#F7EEEC"/>
+      <stop offset="1" stop-color="#E2D0CD"/>
+    </linearGradient>
+    <linearGradient id="rosa" gradientUnits="userSpaceOnUse" x1="0" y1="142" x2="0" y2="258">
+      <stop offset="0" stop-color="#FBE3DF"/>
+      <stop offset=".55" stop-color="#F5C9C6"/>
+      <stop offset="1" stop-color="#DFA5A1"/>
+    </linearGradient>
+    <linearGradient id="anillo" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="370" y2="370">
+      <stop offset="0" stop-color="#C99A97"/>
+      <stop offset=".5" stop-color="#F5C9C6"/>
+      <stop offset="1" stop-color="#F8D8D2"/>
+    </linearGradient>
+  </defs>
+  <rect width="216" height="216" rx="46" fill="#0B0B0B"/>
+  <g transform="translate(-14 -26.9) scale(0.6)">
+  <path d="M 75 152 L 81 146 H 143 V 154 H 84 V 197 H 135 V 205 H 84 V 244 H 143 V 252 H 83 L 75 244 Z" fill="url(#crema)" stroke="url(#crema)" stroke-width="4" stroke-linejoin="round"/>
+  <g transform="translate(200 0) scale(1.264 1) translate(1.86 0)"><path d="m -1.1503906,255.11328 q -9.1289064,0 -16.0312504,-3.19141 -6.828125,-3.1914 -10.984375,-9.27734 -4.15625,-6.08594 -5.34375,-14.76953 v 0 h 10.761719 v 0 q 1.335938,8.16406 6.976563,12.69141 5.640625,4.45312 14.6210934,4.45312 9.7226562,0 14.9921876,-5.12109 5.269531,-5.19532 5.269531,-14.6211 v -3.26562 q 0,-9.12891 -5.121094,-14.10156 -5.1210934,-5.04688 -14.39843713,-5.04688 H -8.0527344 v -9.94531 h 7.64453127 q 8.46093753,0 13.06250013,-4.37891 4.675781,-4.3789 4.675781,-12.32031 v -3.33984 q 0,-8.53516 -4.898437,-13.13672 -4.8242191,-4.67578 -13.6562504,-4.67578 -7.4960937,0 -12.6914066,4.30468 -5.195312,4.23047 -7.125,12.02344 v 0 h -10.6875 v 0 q 2.300782,-12.61719 10.242188,-19.51953 8.015625,-6.90234 20.2617186,-6.90234 13.9531254,0 21.5976564,7.34765 7.644531,7.34766 7.644531,20.70703 v 3.26563 q 0,7.57031 -3.636719,13.21094 -3.5625,5.5664 -10.167968,8.16406 7.421875,1.78125 11.503906,8.16406 4.082031,6.38281 4.082031,16.25391 v 3.26562 q 0,14.17578 -8.089844,21.96875 -8.089843,7.79297 -22.8593746,7.79297 z" fill="url(#rosa)" stroke="url(#rosa)" stroke-width="4" stroke-linejoin="round"/></g>
+  <path fill-rule="evenodd" fill="url(#crema)" stroke="url(#crema)" stroke-width="4" stroke-linejoin="round" d="M 251 152 L 257 146 H 300 A 31 53 0 0 1 300 252 H 258 L 251 245 Z M 259 157 L 262 154 H 300 A 23 45 0 0 1 300 244 H 259 Z"/>
+    <rect x="160" y="300" width="80" height="8" rx="4" fill="#F5C9C6"/>
+  </g>
+</svg>

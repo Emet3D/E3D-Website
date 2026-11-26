@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>emet3d — Identidad visual</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:1060px;overflow:hidden}
+  body{
+    background:#000;color:#F7EEEC;
+    font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    padding:64px 72px 50px;
+    display:flex;flex-direction:column;
+    background-image:
+      radial-gradient(circle at 78% 8%,rgba(245,201,198,.10),transparent 40%),
+      linear-gradient(rgba(245,201,198,.022) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(245,201,198,.022) 1px,transparent 1px);
+    background-size:auto,80px 80px,80px 80px;
+  }
+  .top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(245,201,198,.18);padding-bottom:22px}
+  .top .marca{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:600;font-size:19px;letter-spacing:.42em;color:#F7EEEC}
+  .top .tag{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#F5C9C6}
+  .top .tag b{font-weight:400;color:rgba(247,238,236,.5)}
+
+  .principal{display:grid;grid-template-columns:1.32fr .68fr;gap:54px;margin-top:28px;align-items:center}
+  .hero-logo{position:relative;padding:10px 0;background:radial-gradient(ellipse at 48% 46%,#000 52%,rgba(0,0,0,.55) 70%,transparent 100%)}
+  .hero-logo img{width:100%;max-width:500px;margin-inline:auto;filter:drop-shadow(0 30px 60px rgba(245,201,198,.13))}
+  .hero-logo .rotulo{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:14px;border-top:1px solid rgba(245,201,198,.12)}
+  .rotulo span{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,238,236,.45)}
+  .rotulo strong{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:12px;font-weight:500;letter-spacing:.18em;color:#F5C9C6}
+
+  .lateral{display:flex;flex-direction:column;gap:18px}
+  .panel{border:1px solid rgba(245,201,198,.2);border-radius:20px;overflow:hidden;background:#0a0a0a;position:relative}
+  .panel--crema{background:#F7EEEC;border-color:rgba(0,0,0,.08)}
+  .panel__rotulo{position:absolute;left:16px;top:13px;font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(247,238,236,.45)}
+  .panel--crema .panel__rotulo{color:rgba(11,11,11,.42)}
+  .panel img{display:block;width:100%}
+  .panel--icono{display:grid;place-items:center;padding:26px}
+  .panel--icono img{width:190px;border-radius:32px}
+
+  .fila{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:26px;margin-top:40px}
+  .bloque h3{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#F5C9C6;margin-bottom:14px}
+  .paleta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .color{display:flex;align-items:center;gap:11px;border:1px solid rgba(245,201,198,.12);border-radius:11px;padding:8px 10px}
+  .color i{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);flex:none}
+  .color b{display:block;font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:11px;font-weight:500;letter-spacing:.05em;color:#F7EEEC}
+  .color span{display:block;font-size:9px;letter-spacing:.08em;color:rgba(247,238,236,.45)}
+  .tipos .grande{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#F7EEEC}
+  .tipos .chico{margin-top:10px;font-size:10px;line-height:1.6;color:rgba(247,238,236,.55);max-width:30ch}
+  .tipos .muestra{margin-top:16px;font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:#F5C9C6}
+  .reglas{display:flex;flex-direction:column;gap:9px;font-size:11px;line-height:1.5;color:rgba(247,238,236,.6)}
+  .reglas b{color:#F7EEEC;font-weight:600}
+  .reglas li{list-style:none;position:relative;padding-left:16px}
+  .reglas li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#F5C9C6}
+  footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(245,201,198,.18);padding-top:18px;font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,238,236,.38)}
+  footer b{color:#F5C9C6;font-weight:500}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="marca">EMET3D</div>
+    <div class="tag">Identidad visual <b>· 2026</b></div>
+  </div>
+
+  <div class="principal">
+    <div class="hero-logo">
+      <img src="png/logo-e3d-2048.png" alt="Logo E3D de emet3d">
+      <div class="rotulo">
+        <span>Símbolo principal · badge E3D</span>
+        <strong>E3D</strong>
+      </div>
+    </div>
+
+    <div class="lateral">
+      <div class="panel">
+        <span class="panel__rotulo">Versión compacta</span>
+        <img src="png/logo-e3d-compacto-512.png" alt="Versión compacta del badge E3D" style="padding:30px 64px 22px">
+      </div>
+      <div class="panel panel--icono panel--crema">
+        <span class="panel__rotulo">Icono · app y favicon</span>
+        <img src="png/icono-512.png" alt="Icono de emet3d">
+      </div>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="bloque">
+      <h3>Paleta</h3>
+      <div class="paleta">
+        <div class="color"><i style="background:#000000"></i><div><b>#000000</b><span>Fondo</span></div></div>
+        <div class="color"><i style="background:#F5C9C6"></i><div><b>#F5C9C6</b><span>Rosa principal</span></div></div>
+        <div class="color"><i style="background:#F7EEEC"></i><div><b>#F7EEEC</b><span>Rosa claro</span></div></div>
+        <div class="color"><i style="background:#292929"></i><div><b>#292929</b><span>Negro 2</span></div></div>
+      </div>
+    </div>
+
+    <div class="bloque tipos">
+      <h3>Tipografía</h3>
+      <div class="grande">Bahnschrift</div>
+      <p class="chico">Títulos, números y botones. Segoe UI para textos largos.</p>
+      <div class="muestra">Diseño e impresión 3D · Uruguay</div>
+    </div>
+
+    <div class="bloque">
+      <h3>Uso</h3>
+      <ul class="reglas">
+        <li>El logo es el <b>badge E3D</b>: no agregar el nombre ni leyendas dentro.</li>
+        <li>El anillo y el <b>3</b> siempre en rosa <b>#F5C9C6</b>; la E y la D en crema.</li>
+        <li>Para tamaños chicos usar la <b>versión compacta</b>.</li>
+        <li>Tamaño mínimo del badge: <b>24 px</b>; debajo, usar el ícono.</li>
+        <li>No cambiar proporciones ni separar el guion del 3.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span>emet3d · Diseño e impresión 3D</span>
+    <span><b>E3D</b> — símbolo del taller</span>
+  </footer>
+</body>
+</html>
