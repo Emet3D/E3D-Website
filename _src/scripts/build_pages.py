@@ -209,9 +209,10 @@ def main():
         <div>
           <h2 class="display">¿No encontrás lo que buscás?</h2>
           <p>Diseñamos tu pieza desde cero: contanos qué necesitás y te pasamos una propuesta con plazo y opciones.</p>
+          <p class="catalogo-ig-nota">Se abre el chat de Instagram con el mensaje copiado; solo pegalo.</p>
         </div>
-        <a class="btn" href="mailto:hola@emet3d.com?subject=Quiero%20una%20pieza%20a%20medida">
-          Contanos tu idea
+        <a class="btn" href="https://ig.me/m/emet3d" target="_blank" rel="noopener noreferrer" data-ig-mensaje="¡Hola emet3d! Vengo del catálogo. Quería consultar por una pieza. ¿Me ayudás?">
+          Pedir por Instagram
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -231,6 +232,7 @@ def main():
           <a href="index.html#taller">El taller</a>
           <a href="index.html#organico">Diseño</a>
           <a href="index.html#contacto">Contacto</a>
+          <a href="https://www.instagram.com/emet3d/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
       </div>
       <div class="pie__legal">
@@ -252,12 +254,15 @@ def main():
         <h3 id="dialogo-titulo" data-dialogo-titulo></h3>
         <p data-dialogo-desc></p>
         <p class="dialogo__nota">Precio a consultar · Impresión FDM · PLA o PETG · Colores y tamaños a elección</p>
-        <a class="btn" data-dialogo-cta href="mailto:hola@emet3d.com">Consultar esta pieza
+        <p class="dialogo__ig">Al tocar, se copia el mensaje y se abre el chat de Instagram: solo pegalo.</p>
+        <a class="btn" data-dialogo-cta data-ig-mensaje="" href="https://ig.me/m/emet3d" target="_blank" rel="noopener noreferrer">Pedir por Instagram
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
   </dialog>
+
+  <div class="aviso-copiado" data-aviso role="status" aria-live="polite"></div>
 
   <script src="assets/js/main.js" defer></script>
 </body>

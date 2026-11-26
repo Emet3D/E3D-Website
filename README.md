@@ -79,6 +79,9 @@ El catálogo público tiene **74 piezas** en 6 tipos y 4 temas:
   consultar por mail.
 - **Sin precios**: el catálogo solo muestra lo que hace el taller. Cada ficha dice
   “Precio a consultar”. Cuando exista pasarela de pago se podrán agregar.
+- **Instagram:** la ficha y el botón del catálogo abren el chat (https://ig.me/m/emet3d).
+  El mensaje con el nombre de la pieza se copia al portapapeles, porque Instagram no
+  permite precargar el texto: solo hay que pegarlo en la conversación.
 - Si se entra desde un enlace del tipo `catalogo.html#seccion-macetas`, la página activa
   ese tipo automáticamente.
 
@@ -174,7 +177,7 @@ está en `_src/marca/`.
 ## Datos para personalizar
 
 1. **Mail:** `hola@emet3d.com` (en `index.html` y `catalogo.html`). Reemplazalo por el real.
-2. **Instagram:** `https://instagram.com/emet3d`.
+2. **Instagram:** `https://www.instagram.com/emet3d/`.
 3. **Ubicación:** “Uruguay”.
 4. **Textos:** todo el contenido está en los dos HTML.
 5. **Productos:** el catálogo está generado en `catalogo.html` con atributos

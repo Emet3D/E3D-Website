@@ -321,13 +321,11 @@
         desc.textContent =
           pieza.dataset.desc ||
           "Impreso en PLA o PETG, con terminación y color a elección. Consultanos por tamaños, cantidades y plazos.";
-        cta.href =
-          "mailto:hola@emet3d.com?subject=" +
-          encodeURIComponent("Consulta por " + nombre) +
-          "&body=" +
-          encodeURIComponent(
-            "¡Hola emet3d! Me interesa " + nombre + ". ¿Me pasan opciones y precio?\n\n"
-          );
+        cta.href = "https://ig.me/m/emet3d";
+        cta.dataset.igMensaje =
+          "¡Hola emet3d! Vengo del catálogo. Me interesa " + nombre +
+          (pieza.dataset.cat ? " (" + pieza.dataset.cat + ")" : "") +
+          ". ¿Me pasás opciones y precio?";
 
         disparador = pieza;
         dialogo.showModal();
@@ -464,6 +462,39 @@
     window.addEventListener("catalogo:actualizado", medirFlecha);
     medirFlecha();
   }
+
+  /* mensaje para Instagram: copio y abro el chat */
+  const aviso = $("[data-aviso]");
+  let avisoTimer = null;
+  const mostrarAviso = (texto) => {
+    if (!aviso) return;
+    aviso.textContent = texto;
+    aviso.classList.add("visible");
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(() => aviso.classList.remove("visible"), 4500);
+  };
+  const copiarTexto = (texto) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).catch(() => {});
+    } else {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      area.remove();
+    }
+  };
+  $$("[data-ig-mensaje]").forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+      const msg = enlace.dataset.igMensaje;
+      if (!msg) return;
+      copiarTexto(msg);
+      mostrarAviso("Mensaje copiado. Pegalo en el chat de Instagram.");
+    });
+  });
 
   /* año del footer */
   $$("[data-anio]").forEach((el) => {
