@@ -166,8 +166,9 @@ está en `_src/marca/`.
   con scroll animado y, en la última, se da vuelta para volver arriba. Centra el
   contenido debajo del navbar; si la sección es más alta que la pantalla, la alinea
   arriba. Muestra el contador (`01 / 06`) y, mientras viaja, el ícono gira y el botón
-  se ilumina. En el catálogo recorre las categorías visibles y se actualiza con los
-  filtros.
+  se ilumina. En celular se oculta mientras estás en el hero para no tapar el botón
+  “Conocer el taller”; aparece al scrollear. En el catálogo recorre las categorías
+  visibles y se actualiza con los filtros.
 - **Aparición al scrollear:** textos e imágenes entran con un fade, una subida suave
   y un zoom mínimo; el efecto se repite al volver a pasar por la sección.
 - **Contacto:** mail e Instagram.

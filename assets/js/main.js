@@ -403,6 +403,13 @@
         enFinal ? "Volver arriba" : "Ir a " + (siguiente ? siguiente.nombre : "Inicio")
       );
       flecha.classList.toggle("esta-arriba", enFinal);
+
+      // En celular no la muestro sobre el hero: aparecía encima del botón
+      // "Conocer el taller". Recién aparece cuando ya scrolleaste.
+      const oculta = window.innerWidth <= 900 && window.scrollY < 160;
+      flecha.classList.toggle("oculta", oculta);
+      flecha.tabIndex = oculta ? -1 : 0;
+      flecha.setAttribute("aria-hidden", String(oculta));
     };
 
     const scrollSuave = (destino) => {

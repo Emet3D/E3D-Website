@@ -801,8 +801,9 @@ ul{list-style:none;padding:0}
   box-shadow:0 18px 40px -14px rgba(245,201,198,.65),
              0 0 0 8px rgba(245,201,198,.08);
   cursor:pointer;isolation:isolate;
-  transition:transform .3s var(--ease),box-shadow .3s,background-color .3s;
+  transition:transform .3s var(--ease),box-shadow .3s,background-color .3s,opacity .3s,visibility .3s;
 }
+.flecha-scroll.oculta{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}
 .flecha-scroll:hover,.flecha-scroll:focus-visible{
   transform:translateY(-50%) scale(1.07);
   box-shadow:0 22px 46px -14px rgba(245,201,198,.75),
